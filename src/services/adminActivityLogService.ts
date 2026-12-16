@@ -36,7 +36,7 @@ export class AdminActivityLogService {
             await this.repository.save(item);
         }
         catch (error) {
-            this.fastify.log.error('Failed to log admin activity', { error });
+            this.fastify.log.error({ err: error }, 'Failed to log admin activity');
         }
 
     }

@@ -225,7 +225,7 @@ describe('User invite resend', () => {
     });
 
     // Step 2: Try to resend with different email
-    const differentEmail = `different-${Date.now()}@dati.com`;
+    const differentEmail = `different-${Date.now()}@example.com`;
     const res = await app.inject({
       method: 'POST',
       headers: { 'platform-agent': agentCode, authorization: `Bearer ${accessToken}` },

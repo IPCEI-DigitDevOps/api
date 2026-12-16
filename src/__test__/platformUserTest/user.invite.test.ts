@@ -276,7 +276,7 @@ describe('User invite', () => {
       headers: { 'platform-agent': agentCode, authorization: `Bearer ${accessToken}` },
       url: '/v1/api/invite',
       body: {
-        email: 'test@dati.com',
+        email: 'test@example.com',
         // Missing userName, firstName, lastName
       },
     });

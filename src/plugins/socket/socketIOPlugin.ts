@@ -158,7 +158,7 @@ const socketAuth = async (fastify: FastifyInstance, socket: any) => {
     throw new Error('Socket auth failed: missing token')
   }
 
-  console.log('Socket auth: token received', token)
+  console.log('Socket auth: token received')
 
   // Resolve agent (same logic as agentPlugin onRequest)
   const headerAgent =

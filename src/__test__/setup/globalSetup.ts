@@ -42,10 +42,7 @@ export async function initializePretest() {
   globalApp = app
   try {
     await setupTestUser(app, testUser, [RoleGroupEnum.user])
-    await setupTestUser(app, testAdminUser, [
-      RoleGroupEnum.admin,
-      RoleGroupEnum.integrationGroup,
-    ])
+    await setupTestUser(app, testAdminUser, [RoleGroupEnum.admin])
   } finally {
     await app.close()
     globalApp = null

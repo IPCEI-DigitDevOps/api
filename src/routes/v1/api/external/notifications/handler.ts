@@ -69,7 +69,7 @@ export async function sendCustomNotification(
       },
     })
   } catch (error: any) {
-    request.log.error(error.message)
+    request.log.error({ err: error }, 'Failed to send custom notification')
 
     if (error.showToUser)
       throw createUserError(request.server.httpErrors.conflict(error.message))

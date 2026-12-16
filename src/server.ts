@@ -1,5 +1,4 @@
 import buildFastifyApp from './app'
-import { safeErrorMessage } from './utils/errors'
 import { ConfigType } from './plugins/config'
 import 'fastify'
 
@@ -21,11 +20,7 @@ const start = async () => {
         app.log.error(`Closed application on ${signal}`)
         process.exit(0)
       } catch (err) {
-        const errorMessage = safeErrorMessage(
-          err,
-          `Error closing application on ${signal}`,
-        )
-        app.log.error(errorMessage)
+        app.log.error({ err }, `Error closing application on ${signal}`)
         process.exit(1)
       }
     })
@@ -46,8 +41,7 @@ const start = async () => {
 
     // const uniqueId = uuidv5(`${source}:${String(folderID)}`, namespace)
   } catch (err) {
-    const errorMessage = safeErrorMessage(err, 'Failed to start server')
-    app.log.error(errorMessage)
+    app.log.error({ err }, 'Failed to start server')
     process.exit(1)
   }
 }

@@ -56,18 +56,23 @@ services:
     image: digital-twins-backend
     build: .
     # command: sh -c "yarn install && yarn run dev:docker"
-    command: sh -c "yarn run dev:docker"
+    command: sh -c "yarn run copy-static && yarn run dev:docker"
     ports:
       - '3000:3000'
     networks:
       - DigitalTwinsNetwork
     volumes:
       - .:/app/projects/DigitalTwinsBackend
+      # Keep the packages installed in the image, not the ones from the host
+      - /app/projects/DigitalTwinsBackend/node_modules
     env_file: DigitalTwinsBackend.env
     depends_on:
-      - dt-postgres
-      - dt-redis
-      - dt-keycloak
+      dt-postgres:
+        condition: service_healthy
+      dt-redis:
+        condition: service_started
+      dt-keycloak:
+        condition: service_started
 
 volumes:
   pgdata:

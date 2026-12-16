@@ -55,7 +55,7 @@ export async function registerUser(
     })
 
     externalUserId = newUser.id
-    request.log.info('externalUserId:', externalUserId)
+    request.log.info({ externalUserId }, 'Keycloak user created')
 
     const createdUser = await request.server.services.userService.createUser(
       {
@@ -103,8 +103,8 @@ export async function registerUser(
       })
     } catch (e) {
       request.log.error(
+        { err: e },
         'User created, Failed to send waiting approval email',
-        e,
       )
     }
 

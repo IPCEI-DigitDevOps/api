@@ -1387,13 +1387,13 @@ VALUES(6, 'sv', 'SWE', 'Swedish', true, current_timestamp, NULL, current_timesta
         "primaryColorText": "#FFFFFF"
     },
     "agentName": "Digital Twins",
-    "fromEmail": "no-reply@digital-twins.com",
+    "fromEmail": "no-reply@example.com",
     "languages": [
         "en",
         "lv"
     ],
-    "portalUrl": "http://digital-twins.com",
-    "approvalEmail": "twins@digital-twins.com",
+    "portalUrl": "http://localhost:5173",
+    "approvalEmail": "twins@example.com",
     "defaultLanguage": "en"
 }'::jsonb,
                   '2017-03-14 00:00:00+00'::timestamptz, 
@@ -1404,7 +1404,7 @@ VALUES(6, 'sv', 'SWE', 'Swedish', true, current_timestamp, NULL, current_timesta
                   '2026-10-07 06:56:34.483+00'::timestamptz, 
                    'digital-twins', 
                    'TWINS', 
-                   'twins@digital-twins.com', 
+                   'twins@example.com', 
                    'bfdd2f0f-2841-4e1e-acf0-0510f4cd5973'::uuid
             WHERE NOT EXISTS (SELECT 1 FROM public.agents WHERE agent_code = 'digital-twins')
         `);
