@@ -57,10 +57,10 @@ export async function userGroupUpdateHandler(
 
     return { message: RequestStatusEnum.SUCCESS }
   } catch (error) {
-    request.log.error('Failed to update user groups in Keycloak', {
+    request.log.error({
       userId: userDetails.userId,
-      error,
-    })
+      err: error,
+    }, 'Failed to update user groups in Keycloak')
     throw request.server.httpErrors.internalServerError(
       'Failed to update user groups in Keycloak',
     )
@@ -81,15 +81,15 @@ export async function approveUserHandler(
       userDetails.externalUserId,
       'enable',
     )
-    request.log.info('User enabled in Keycloak', {
+    request.log.info({
       userId: userDetails.userId,
       externalUserId: userDetails.externalUserId,
-    })
+    }, 'User enabled in Keycloak')
   } catch (error) {
-    request.log.error('CRITICAL: Failed to enable user in Keycloak', {
+    request.log.error({
       userId: userDetails.userId,
-      error,
-    })
+      err: error,
+    }, 'CRITICAL: Failed to enable user in Keycloak')
     throw request.server.httpErrors.internalServerError(
       'Failed to enable user in Keycloak',
     )
@@ -188,8 +188,8 @@ export async function approveUserHandler(
     })
   } catch (e) {
     request.log.error(
+      { err: e },
       `User approval processed, but failed to send approval email`,
-      e,
     )
   }
 
@@ -223,8 +223,8 @@ export async function rejectUserHandler(
     })
   } catch (e) {
     request.log.error(
+      { err: e },
       `User rejection processed, but failed to send rejection email`,
-      e,
     )
   }
 

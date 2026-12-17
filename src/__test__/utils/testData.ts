@@ -11,7 +11,7 @@ export interface TestUserType {
 }
 export const testUser: TestUserType = {
   userName: 'auto-test',
-  email: 'auto.test@dati.com',
+  email: 'auto.test@example.com',
   firstName: 'Janis',
   lastName: 'Testētājs',
   password: 'Pwd12345!',
@@ -21,7 +21,7 @@ export const testUser: TestUserType = {
 
 export const testAdminUser: TestUserType = {
   userName: 'auto-test-admin',
-  email: 'auto.test.admin@dati.com',
+  email: 'auto.test.admin@example.com',
   firstName: 'Admins',
   lastName: 'Testētājs',
   password: 'Pwd12345!',

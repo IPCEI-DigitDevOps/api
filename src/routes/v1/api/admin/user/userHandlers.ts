@@ -87,10 +87,10 @@ export async function changeUserStatus(request: FastifyRequest<{ Body: StatusPay
         const userRepo = request.server.orm["typeorm"].getRepository(Users);
 
         await keycloakAdmin.changeStatusUserById(userDetails.externalUserId, status);
-        request.log.info('User enabled in Keycloak', {
+        request.log.info({
             userId: userDetails.userId,
             externalUserId: userDetails.externalUserId
-        });
+        }, 'Updated user in Keycloak');
 
         const user = await userRepo.findOne({
             where: { userId: userId }
@@ -120,7 +120,7 @@ export async function changeUserStatus(request: FastifyRequest<{ Body: StatusPay
         return { message: RequestStatusEnum.SUCCESS };
     }
     catch (e) {
-        request.log.error(`Change user status failed`, e);
+        request.log.error({ err: e }, `Change user status failed`);
         throw request.server.httpErrors.badRequest(translate('errors.users.failedStatus', request.defaultLanguage));
     }
 }

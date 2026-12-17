@@ -1,7 +1,9 @@
 import path from 'node:path'
 import Fastify, { FastifyInstance } from 'fastify'
 import AutoLoad from '@fastify/autoload'
-import { LoggerConfig } from './configs/loggerOptions';
+import { LoggerConfig, isLocalDevelopment } from './configs/loggerOptions';
+import { routeConsoleToLogger } from './configs/consoleToLogger';
+import { NodeEnvEnum } from './types/SystemEnum';
 import swaggerPlugin from './manual/swagger'
 
 async function buildFastifyApp(opts = {}): Promise<FastifyInstance> {
@@ -23,6 +25,11 @@ async function buildFastifyApp(opts = {}): Promise<FastifyInstance> {
     },
     pluginTimeout: 600000
   });
+
+  // Deployed environments: stdout is collected to Graylog, so console output must be redacted too
+  if (!isLocalDevelopment && process.env.NODE_ENV !== NodeEnvEnum.test) {
+    routeConsoleToLogger(app.log);
+  }
 
 
 

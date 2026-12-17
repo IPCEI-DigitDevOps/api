@@ -22,7 +22,7 @@ export async function inviteUser(
     // Zod schema already validated and sanitized the input
     const { email, firstName, lastName, userName } = request.body;
 
-    console.log(`Invite user ${lastName} ${firstName} ${email} by  org ${request?.activeOrgId} userid: ${request?.user?.userId} agentId: ${request?.user?.agentId}`);
+    console.log(`Invite user by org ${request?.activeOrgId} userid: ${request?.user?.userId} agentId: ${request?.user?.agentId}`);
 
     const organization = await request.server.services.userService.getActiveOrgRelation({ userId: request.user.userId, orgId: request.activeOrgId });
 

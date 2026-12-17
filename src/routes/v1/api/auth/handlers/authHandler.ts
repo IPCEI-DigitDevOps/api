@@ -10,11 +10,17 @@ import {
   RequestStatusEnum,
   CrudReponseType,
 } from '../../../../../sharedShema/response'
-import { createUserError, safeErrorMessage } from '../../../../../utils/errors'
+import { createUserError } from '../../../../../utils/errors'
 import { getJwData, translateError } from '../utils'
 import { isEmpty } from 'lodash'
 import { RequestUserType } from '../../../../../types/requestUserType'
 import { translate } from '../../../../../utils/translate'
+
+const INVALID_CREDENTIALS = 'errors.auth.invalidCredentials'
+
+// Wrong credentials are a user mistake, not a service failure
+const loginErrorLevel = (error: any): 'warn' | 'error' =>
+  error?.cause === INVALID_CREDENTIALS ? 'warn' : 'error'
 
 export async function login(
   request: FastifyRequest<{ Body: LoginPayloadType }>,
@@ -29,7 +35,7 @@ export async function login(
 
     if (!user || !user?.userId) {
       const error = new Error('User not found', {
-        cause: 'errors.auth.invalidCredentials',
+        cause: INVALID_CREDENTIALS,
       }) as any
       error.showToUser = true
 
@@ -79,8 +85,9 @@ export async function login(
 
       request.server.log.info(tokenResponse)
     } catch (error) {
-      request.log.error(
-        safeErrorMessage(error, 'Keycloak authorization failed'),
+      request.log[loginErrorLevel(error)](
+        { err: error },
+        'Keycloak authorization failed',
       )
       //   throw new Error(`Keycloak authorization failed`, {
       //     cause: 'KEYCLOAK_ERROR',
@@ -152,7 +159,7 @@ export async function login(
 
     return response
   } catch (error: any) {
-    request.log.error(safeErrorMessage(error, 'User login failed'))
+    request.log[loginErrorLevel(error)]({ err: error }, 'User login failed')
 
     if (error.showToUser)
       throw createUserError(
@@ -205,7 +212,7 @@ export async function refresh(
   } catch (error: any) {
     error.cause = error.cause || 'REFRESH_ERROR'
 
-    request.log.error(safeErrorMessage(error, 'Refresh token failed'))
+    request.log.error({ err: error }, 'Refresh token failed')
     throw request.server.httpErrors.conflict(
       translateError(error, request.defaultLanguage),
     )
@@ -231,7 +238,7 @@ export async function logout(
   } catch (error: any) {
     error.cause = error.cause || 'LOGOUT_ERROR'
 
-    request.log.error(safeErrorMessage(error, 'Logout failed'))
+    request.log.error({ err: error }, 'Logout failed')
     throw request.server.httpErrors.internalServerError(
       translateError(error, request.defaultLanguage),
     )

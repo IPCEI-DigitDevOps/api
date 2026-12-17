@@ -183,7 +183,7 @@ export class ApprovalService {
             return await requestRepository.save(newRequest);
         }
         catch (error) {
-            this.fastify.log.error('Failed to create approval request', { error });
+            this.fastify.log.error({ err: error }, 'Failed to create approval request');
             throw new Error('Failed to create approval request');
 
         }
@@ -198,7 +198,7 @@ export class ApprovalService {
             return await this.performApproval(requestId, approvedByUserId, comments);
         } catch (error) {
             if (error instanceof OptimisticLockVersionMismatchError) {
-                this.fastify.log.warn('Optimistic lock conflict, retrying once', { requestId, approvedByUserId });
+                this.fastify.log.warn({ requestId, approvedByUserId }, 'Optimistic lock conflict, retrying once');
                 // Single retry after brief delay
                 await new Promise(resolve => setTimeout(resolve, 100));
                 return await this.performApproval(requestId, approvedByUserId, comments);
@@ -215,7 +215,7 @@ export class ApprovalService {
             return await this.performRejection(requestId, approvedByUserId, comments);
         } catch (error) {
             if (error instanceof OptimisticLockVersionMismatchError) {
-                this.fastify.log.warn('Optimistic lock conflict, retrying once', { requestId, approvedByUserId });
+                this.fastify.log.warn({ requestId, approvedByUserId }, 'Optimistic lock conflict, retrying once');
                 // Single retry after brief delay
                 await new Promise(resolve => setTimeout(resolve, 100));
                 return await this.performRejection(requestId, approvedByUserId, comments);

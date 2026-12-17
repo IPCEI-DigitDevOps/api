@@ -89,8 +89,16 @@ export class KeycloakAuthService {
 
       return response.data
     } catch (error) {
-      if (axios.isAxiosError(error)) {
-        if (error.response?.status === 401) {
+      if (axios.isAxiosError(error) && error.response) {
+        const { status, data } = error.response
+
+        // Check the body, not the status: for wrong credentials Keycloak 25
+        // returns 401 and Keycloak 26.8 returns 400. Other login problems
+        // (wrong client secret, disabled account) use the same status codes.
+        if (
+          data?.error === 'invalid_grant' &&
+          data?.error_description === 'Invalid user credentials'
+        ) {
           const customError = new Error('Invalid username or password', {
             cause: 'errors.auth.invalidCredentials',
           }) as any
@@ -98,12 +106,9 @@ export class KeycloakAuthService {
 
           throw customError
         }
-        if (error.response?.status === 400) {
-          throw new Error('Bad request - check client configuration')
-        }
-        // console.error(error.response?.data)
+
         throw new Error(
-          `Authentication failed: ${error.response?.data?.error || error.response?.data?.error_description}`,
+          `Authentication failed (${status}): ${data?.error_description || data?.error}`,
         )
       }
 
